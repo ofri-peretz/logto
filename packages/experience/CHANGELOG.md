@@ -1,5 +1,28 @@
 # Change Log
 
+## 1.25.0
+
+### Minor Changes
+
+- 108dc00: support Friendly Captcha as a CAPTCHA provider
+
+  [Friendly Captcha](https://friendlycaptcha.com) v2 is a privacy-first, GDPR-compliant CAPTCHA service based on proof-of-work without visual puzzles.
+
+  To use it, create a v2 application and API key in the Friendly Captcha dashboard, then go to Console > Security > CAPTCHA and add Friendly Captcha with its site key and API key. The same configuration is available through the `PUT /api/captcha-provider` Management API with `type: "FriendlyCaptcha"`.
+
+  Customers on Friendly Captcha's Advanced or Enterprise plan can set the API endpoint to EU (`apiEndpoint: "eu"`) so that both the sign-in widget and token verification use Friendly Captcha's dedicated EU endpoint.
+
+### Patch Changes
+
+- faf9161: fix a sign-in page load failure in older browsers caused by unsupported syntax in CAPTCHA loaders
+- e76847b: label icon-only buttons in the sign-in experience and Account Center for screen readers, and let Space activate the country code selector
+
+  Screen readers now announce the clear buttons on identifier and password fields as "Clear", and the close buttons on dialogs and the sign-in experience navigation bar as "Close". The navigation bar's back button is announced as "Back" on mobile, where its text is hidden. The arrow button of select fields is announced by the field label along with whether its options are expanded. The country code selector and its options now respond to Space as well as Enter.
+
+- fba39b9: make the password visibility toggle and input labels accessible
+
+  The show/hide password button now works with Enter and Space as well as a pointer, is announced as "Show password", and reports its state with `aria-pressed`. Text inputs are now labelled by their visible label, so screen readers announce "Email" or "Password" instead of an unnamed field.
+
 ## 1.24.0
 
 ### Minor Changes
